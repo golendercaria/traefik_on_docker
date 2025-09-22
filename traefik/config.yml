@@ -1,0 +1,36 @@
+accessLog:
+  filePath: "/etc/traefik/logs/access.log"
+
+log:
+  level: DEBUG
+  filePath: "/etc/traefik/logs/traefik.log"
+
+api:
+  insecure: true
+  dashboard: true
+  debug: true
+  disableDashboardAd: true
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"
+
+tls:
+  certificates:
+    - certFile: "/etc/traefik/certificates/selfsigned.crt" 
+      keyFile: "/etc/traefik/certificates/selfsigned.key"
+
+providers:
+  file:
+    directory: "/etc/traefik/configurations/"
+    watch: true
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: "dev@binsfeld.lu"
+      storage: "./ssl/acme.json"
+      httpChallenge:
+        entryPoint: "web"

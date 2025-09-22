@@ -1,0 +1,15 @@
+services:
+  traefik:
+    image: traefik:v3.5
+    command:
+      - --configFile=/etc/traefik/traefik.yml
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - ./traefik/config.yml:/etc/traefik/traefik.yml:ro
+      - ./traefik/configurations/:/etc/traefik/configurations/:ro
+      - ./traefik/certificates/:/etc/traefik/certificates/:ro
+      - ./traefik/logs/:/etc/traefik/logs
+      - /var/run/docker.sock:/var/run/docker.sock:ro

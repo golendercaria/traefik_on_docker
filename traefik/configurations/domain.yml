@@ -1,0 +1,14 @@
+http:
+  routers:
+    routage-io:
+      rule: "Host(`ton-domain.lu`)"
+      entryPoints:
+        - "websecure"
+      tls: {}
+      service: routage-io-https
+
+  services:
+    routage-io-https:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8101/"
